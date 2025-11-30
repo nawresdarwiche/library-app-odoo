@@ -1,0 +1,51 @@
+<odoo>
+    <record id="view_form_book" model="ir.ui.view">
+        <field name="name">Book Form</field>
+        <field name="model">library.book</field>
+        <field name="inherit_id" ref="library_app.view_library_book_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet" position="before">
+                <header>
+                    <button name="button_check_isbn"
+                            type="object"
+                            string="Check ISBN"/>
+                </header>
+            </xpath>
+            <xpath expr="//field[@name='isbn']" position="after">
+                <field name="is_available"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_tree_book" model="ir.ui.view">
+        <field name="name">Book List</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="author_ids" widget="many2many_tags"/>
+                <field name="publisher_id"/>
+                <field name="date_published"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_search_book" model="ir.ui.view">
+        <field name="name">Book Filters</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="publisher_id"/>
+                <filter name="filter_inactive"
+                        string="Inactive"
+                        domain="[('active', '=', False)]"
+                />
+                <filter name="filter_active"
+                        string="Active"
+                        domain="[('active', '=', True)]"
+                />
+            </search>
+        </field>
+    </record>
+</odoo>
+

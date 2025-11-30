@@ -1,0 +1,68 @@
+<odoo>
+  <data>
+
+    <!-- Action pour ouvrir la vue des livres -->
+<!--     <record id="action_library_book" model="ir.actions.act_window">
+      <field name="name">Books</field>
+      <field name="res_model">library.book</field>
+      <field name="view_mode">tree,form</field>
+    </record> -->
+
+    <!-- Menu principal "Library" -->
+<!--     <menuitem id="menu_library_root" name="Library"/>
+ -->
+    <!-- Sous-menu "Books" -->
+<!--     <menuitem id="menu_library_book" name="Books"
+              parent="menu_library_root"
+              action="action_library_book"/> -->
+
+    <!-- Vue liste -->
+    <record id="view_library_book_tree" model="ir.ui.view">
+      <field name="name">library.book.tree</field>
+      <field name="model">library.book</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="date_published"/>
+          <field name="publisher_id"/>
+          <field name="active"/>
+        </list>
+      </field>
+    </record>
+    <!-- Vue formulaire -->
+    <record id="view_library_book_form" model="ir.ui.view">
+      <field name="name">library.book.form</field>
+      <field name="model">library.book</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="isbn"/>
+              <field name="date_published"/>
+              <field name="publisher_id"/>
+              <field name="author_ids" widget="many2many_tags"/>
+              <field name="image" widget="image"/>
+              <field name="active"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <!-- Vue recherche -->
+    <record id="view_library_book_search" model="ir.ui.view">
+      <field name="name">library.book.search</field>
+      <field name="model">library.book</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="name"/>
+          <field name="isbn"/>
+          <field name="publisher_id"/>
+          <field name="author_ids"/>
+          <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+        </search>
+      </field>
+    </record>
+  </data>
+</odoo>
